@@ -6,7 +6,7 @@ outside the training code.
 
 This is a trimmed, self-contained version of the walking-policy training I
 built for a panda-shaped quadruped robot. The portfolio post describes the
-project: [Teaching the Panda Robot to Walk with Reinforcement Learning](TODO-WEBSITE-URL/posts/post_15/).
+project: [Teaching the Panda Robot to Walk with Reinforcement Learning](https://andresgaona7.github.io/posts/post_15/).
 
 ## What the code shows
 
