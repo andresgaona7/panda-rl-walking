@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Reference walk is up to date
+        run: |
+          python scripts/make_reference.py --out /tmp/walk.npz
+          python -c "import numpy as np; a=np.load('/tmp/walk.npz'); b=np.load('panda_rl/data/three_paw_walk.npz'); assert all(np.allclose(a[k], b[k]) for k in a.files)"
+      - name: Tests
+        run: python -m pytest -q
+      - name: Train, export and check (short)
+        run: |
+          python scripts/train.py 1 --steps 2048 --envs 2 --rollout-steps 512 --out runs/ci
+          python scripts/export_policy.py runs/ci/policy.zip
+          python scripts/check_export.py runs/ci/export --policy runs/ci/policy.zip --seconds 6
